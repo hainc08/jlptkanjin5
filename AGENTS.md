@@ -16,6 +16,12 @@
 - `apps/<app>/store/...`, `apps/<app>/icons/...`; trang chính sách: `docs/<app>/privacy-policy.html` (GitHub Pages).
 - CI: `.github/workflows/ci.yml` (matrix n5). Release: `release.yml` — tag `n5-v1.1.0` (tag `v*` cũ = n5) hoặc chạy tay với input `app` (chỉ n5), `platform`. Fastlane đọc `ENV["APP"]`.
 
+## Trạng thái (09/12/2026) — Kanji
+- Apple vẫn thấy 4.3(a) (01/12); version 1.1.0 lúc đó vẫn gắn build 27 (bản còn tải dữ liệu từ mạng).
+- Sửa: Cài đặt có link "Chính sách quyền riêng tư" (`url_launcher`), `PrivacyInfo.xcprivacy` khai UserDefaults CA92.1.
+- Build **33** (Release #33, iOS) đã gắn vào 1.1.0; sửa ghi chú review (bỏ câu "tải dữ liệu từ GitHub Pages"); trả lời Resolution Center; nộp lại 09/12 → 審査待ち.
+- Còn lại (người dùng tự làm): trả lời age rating mới (Shared Location, Dating) trước 15/01/2027; đổi tên record N1–N4 thành "(Không dùng)…".
+
 ## Trạng thái (26/11/2026) — Kanji
 - Bản 1.1.0 (27) bị từ chối 4.3/4.2.6 (tin ngày 11/11), Apple hỏi 9 câu và dặn không nộp lại nếu cho là app đã đạt. Thư trả lời: `docs/apple-43-reply-kanji.txt` (người dùng tự gửi).
 - Đã bỏ tải dữ liệu từ mạng, gộp 30 chữ mới (1.072 chữ). Build: iOS 29 trên TestFlight, Android 30 ở Internal testing (CI ghim Flutter 3.44.8 cho Android). Ghi chú review mới chưa đẩy lên App Store Connect. Đã thêm hỏi ATT (`lib/ads/tracking.dart`), có trong bản build sau 29.
