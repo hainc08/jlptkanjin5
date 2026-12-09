@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../ads/ads_service.dart';
 import '../ads/banner_ad_slot.dart';
@@ -10,6 +11,9 @@ import '../progress_scope.dart';
 import '../widgets/content_width.dart';
 
 import 'welcome_screen.dart';
+
+/// Trang chính sách quyền riêng tư (cùng URL khai trên App Store Connect).
+const privacyPolicyUrl = 'https://hainc08.github.io/jlptkanjin5/privacy-policy.html';
 
 /// Màu cho hàng "Xóa lịch sử học" (đỏ son N1).
 const _danger = Color(0xFFC62828);
@@ -159,6 +163,13 @@ class SettingsScreen extends StatelessWidget {
                 onChanged: (v) => s.darkMode = v,
               ),
               const _DataTile(),
+              ListTile(
+                key: const ValueKey('privacy-policy-tile'),
+                leading: const Icon(Icons.policy_outlined),
+                title: const Text('Chính sách quyền riêng tư'),
+                trailing: const Icon(Icons.open_in_new),
+                onTap: () => launchUrl(Uri.parse(privacyPolicyUrl), mode: LaunchMode.externalApplication),
+              ),
               FutureBuilder<bool>(
                 future: AdsService.instance.privacyOptionsRequired(),
                 builder: (context, snap) => snap.data == true

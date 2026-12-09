@@ -2,7 +2,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- Code của app không tự thu thập dữ liệu hay gọi API cần khai lý do.
+	<!-- Code của app không tự thu thập dữ liệu. UserDefaults: shared_preferences lưu tiến độ trên máy (CA92.1).
 	     Google Mobile Ads và các plugin Flutter có manifest riêng của chúng.
 	     NSPrivacyTracking = false: khai domain theo dõi ở đây thì iOS chặn domain đó khi người dùng từ chối ATT. -->
 	<key>NSPrivacyTracking</key>
@@ -12,6 +12,15 @@
 	<key>NSPrivacyCollectedDataTypes</key>
 	<array/>
 	<key>NSPrivacyAccessedAPITypes</key>
-	<array/>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>CA92.1</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>
