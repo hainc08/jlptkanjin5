@@ -1,5 +1,5 @@
 CHANGES IN THIS BUILD
-- The app no longer downloads any study data. Earlier builds could refresh the kanji lists from our public GitHub Pages site; that code and the refresh button are removed. All 1,072 kanji are inside the app binary, so content can only change through a new version submitted for review.
+- The app no longer downloads any study data. Earlier builds could refresh the kanji lists from our public GitHub Pages site; that code and the refresh button are removed, and those kanji files are now deleted from the site. All 1,072 kanji are inside the app binary, so content can only change through a new version submitted for review.
 - No hidden menus, and nothing detects App Review or unlocks features by date or location. Dates are used only for study history (streak, today's count, review order). Google's consent SDK shows its form and a privacy option in Settings only in regions that require it.
 
 CHANGES SINCE THE 4.3 / 4.2.6 REJECTION
@@ -9,7 +9,7 @@ We previously submitted five apps (Kanji N5, N4, N3, N2, N1) that shared one cod
 Helps Vietnamese speakers learn 1,072 JLPT kanji (N5 to N1). Each kanji has its Sino-Vietnamese (Han-Viet) reading, a Vietnamese meaning and On/Kun readings. Learners practise with multiple-choice flashcards (kanji to meaning, kanji to reading, meaning to kanji). Progress is stored per kanji on the device: one correct answer = studied, 3 correct answers in a row = mastered. Home shows studied and mastered counts for each level, the daily streak, kanji studied today and a "needs review" list. Quizzes first revisit kanji in progress, then add new ones; at 80% mastered the app suggests the next level.
 
 2. INTENDED USERS
-Vietnamese learners of Japanese from beginner (N5) to advanced (N1): students, people going to work or study in Japan, and staff of Japanese companies. Each user picks a starting level on first launch.
+Vietnamese learners of Japanese, N5 to N1: students, people working or studying in Japan, staff of Japanese companies. Each user picks a starting level on first launch.
 
 3. GAP IN THE MARKET
 Most kanji apps teach through English. Much Vietnamese vocabulary comes from Chinese characters, so the Han-Viet reading is often the fastest memory hook. Few apps combine Han-Viet readings, Vietnamese meanings, the full N5-N1 list and offline per-kanji progress without an account.
@@ -30,7 +30,7 @@ No other published app uses this binary. Only standard frameworks are shared (Fl
 No. Written by us, not from a commercial template or app generation service.
 
 9. CLIENT OR THIRD-PARTY CONTENT
-No. Concept, branding (ManabiHub) and kanji content were prepared by us; not built for a client.
+No. Concept, branding (ManabiHub) and content are ours; not built for a client.
 
 HOW TO REVIEW
 - No account needed.
