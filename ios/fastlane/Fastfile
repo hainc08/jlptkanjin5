@@ -26,6 +26,50 @@ def profile_name
   ENV["IOS_PROFILE_NAME"].to_s.empty? ? cfg["IOS_PROFILE"] : ENV["IOS_PROFILE_NAME"]
 end
 
+# Apple đã từ chối thì lượt duyệt cũ vẫn mở (UNRESOLVED_ISSUES) và deliver không tạo được lượt mới.
+# Hàm này chọn build, đánh dấu các mục đã xử lý rồi gửi lại chính lượt duyệt đó.
+# Gọi sau app_store_connect_api_key. Trả về nil nếu không có lượt duyệt dở dang.
+def resubmit_unresolved(bundle_id:, build_number: nil)
+  app = Spaceship::ConnectAPI::App.find(bundle_id)
+  UI.user_error!("Không tìm thấy app #{bundle_id}") if app.nil?
+  sub = app.get_in_progress_review_submission(platform: "IOS")
+  return nil if sub.nil?
+  UI.message("Lượt duyệt đang mở: #{sub.state}")
+  unless sub.state == "UNRESOLVED_ISSUES"
+    UI.important("Lượt duyệt đang ở #{sub.state}, không cần gửi lại")
+    return sub.state
+  end
+
+  version = app.get_edit_app_store_version(platform: "IOS")
+  UI.user_error!("Không có phiên bản nào sửa được") if version.nil?
+  builds = Spaceship::ConnectAPI::Build.all(app_id: app.id, version: version.version_string,
+                                            build_number: build_number.to_s.empty? ? nil : build_number.to_s,
+                                            processing_states: "VALID", platform: "IOS")
+  build = builds.first
+  UI.user_error!("Chưa có build #{version.version_string} nào xử lý xong") if build.nil?
+  version.select_build(build_id: build.id)
+  UI.success("Phiên bản #{version.version_string} (#{version.app_version_state}) dùng build #{build.version}")
+
+  client = Spaceship::ConnectAPI.tunes_request_client
+  Spaceship::ConnectAPI::ReviewSubmissionItem.all(review_submission_id: sub.id).each do |item|
+    UI.message("Mục duyệt #{item.id}: #{item.state}")
+    next unless item.state == "REJECTED"
+    begin
+      client.patch("v1/reviewSubmissionItems/#{item.id}",
+                   { data: { type: "reviewSubmissionItems", id: item.id, attributes: { resolved: true } } })
+      UI.success("Đã đánh dấu mục #{item.id} là đã xử lý")
+    rescue => e
+      UI.important("Không đánh dấu được mục #{item.id}: #{e.message}")
+    end
+  end
+
+  sub.submit_for_review
+  state = Spaceship::ConnectAPI::ReviewSubmission.get(review_submission_id: sub.id).state
+  UI.user_error!("Gửi lại chưa được, lượt duyệt vẫn ở #{state}") unless %w[WAITING_FOR_REVIEW IN_REVIEW].include?(state)
+  UI.success("Đã gửi lại cho Apple duyệt, trạng thái: #{state}")
+  state
+end
+
 platform :ios do
   def asc_key
     app_store_connect_api_key(
@@ -75,6 +119,11 @@ platform :ios do
   # Cập nhật nội dung store + screenshot rồi gửi review (bản build mới nhất của phiên bản).
   lane :release do
     screenshots = File.join(app_dir, "store/ios/screenshots")
+    asc_key
+    pending = Spaceship::ConnectAPI::App.find(cfg["BUNDLE_ID"])&.get_in_progress_review_submission(platform: "IOS")
+    if pending && pending.state != "UNRESOLVED_ISSUES"
+      UI.user_error!("Phiên bản đang #{pending.state} ở Apple, chưa gửi lại được")
+    end
     deliver(
       api_key: asc_key,
       app_identifier: cfg["BUNDLE_ID"],
@@ -84,10 +133,11 @@ platform :ios do
       skip_binary_upload: true,
       skip_screenshots: Dir.glob(File.join(screenshots, "**/*.png")).empty?,
       overwrite_screenshots: true,
-      submit_for_review: true,
+      submit_for_review: pending.nil?,
       automatic_release: false,
       force: true,
       run_precheck_before_submit: false
     )
+    resubmit_unresolved(bundle_id: cfg["BUNDLE_ID"], build_number: ENV["BUILD_NUMBER"]) if pending
   end
 end
