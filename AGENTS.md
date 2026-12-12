@@ -16,6 +16,11 @@
 - `apps/<app>/store/...`, `apps/<app>/icons/...`; trang chính sách: `docs/<app>/privacy-policy.html` (GitHub Pages).
 - CI: `.github/workflows/ci.yml` (matrix n5). Release: `release.yml` — tag `n5-v1.1.0` (tag `v*` cũ = n5) hoặc chạy tay với input `app` (chỉ n5), `platform`. Fastlane đọc `ENV["APP"]`.
 
+## Trạng thái (12/12/2026) — Kanji, 5.6 lần 2 (11/12)
+- Apple từ chối 5.6 "features intentionally hidden" với build 33. Code không ẩn gì; đã xóa `kanji/`, `grammar/` khỏi repo jlpt-content để bản cũ (build 27) không còn tải được nội dung, ghi chú review nói rõ việc này.
+- Nộp lại 12/12 bằng Release (app n5, submit_review, platform **ios**) với build 33 → WAITING_FOR_REVIEW.
+- Lane `release`: nếu lượt duyệt cũ đang UNRESOLVED_ISSUES thì đẩy metadata, chọn build mới nhất (hoặc `BUILD_NUMBER`), đánh dấu mục đã xử lý rồi gửi lại chính lượt đó (`resubmit_unresolved`).
+
 ## Trạng thái (09/12/2026) — Kanji
 - Apple vẫn thấy 4.3(a) (01/12); version 1.1.0 lúc đó vẫn gắn build 27 (bản còn tải dữ liệu từ mạng).
 - Sửa: Cài đặt có link "Chính sách quyền riêng tư" (`url_launcher`), `PrivacyInfo.xcprivacy` khai UserDefaults CA92.1.
