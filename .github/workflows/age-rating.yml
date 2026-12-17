@@ -19,4 +19,4 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
-        run: python3 tools/age_rating/asc_age_rating.py read com.manabihub.kanjin5 com.manabihub.bunpo
+        run: python3 tools/age_rating/asc_age_rating.py apply tools/age_rating/answers.json

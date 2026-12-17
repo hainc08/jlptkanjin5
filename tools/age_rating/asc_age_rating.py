@@ -77,6 +77,14 @@ def apply(path):
             print("PATCH", b, info["id"], info["attributes"].get("state"), r.status_code)
             if r.status_code >= 400:
                 print(r.text[:3000])
+                # Thử lại với dạng chuỗi nếu Apple đòi kiểu enum thay vì true/false.
+                alt = {k: ("NONE" if v is False else v) for k, v in attrs.items()}
+                if alt != attrs:
+                    body["data"]["attributes"] = alt
+                    r = S.patch(API + f"/v1/ageRatingDeclarations/{dec['id']}", json=body)
+                    print("PATCH (enum)", b, r.status_code)
+                    if r.status_code >= 400:
+                        print(r.text[:3000])
     print("--- đọc lại sau khi cập nhật")
     read(list(plan.keys()))
 
